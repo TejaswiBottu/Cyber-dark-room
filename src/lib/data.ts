@@ -62,7 +62,14 @@ export const LABS = [
   { cmd: "index=auth | stats count by src_ip", title: "SIEM dashboard & alert triage", text: "Analyze SIEM dashboards, investigate log events and simulate phishing alert triage with threat-intelligence enrichment.", tools: ["Splunk", "Microsoft Sentinel", "VirusTotal"] },
 ];
 
-export const HERO_LABELS = ["VAPT", "Ethical Hacking", "API Security", "SOC", "Incident Response", "Cybersecurity Training"];
+export const HERO_LABELS: { label: string; icon: IconName }[] = [
+  { label: "VAPT", icon: "shieldcheck" },
+  { label: "Ethical Hacking", icon: "lock" },
+  { label: "API Security", icon: "layers" },
+  { label: "SOC", icon: "network" },
+  { label: "Incident Response", icon: "activity" },
+  { label: "Cybersecurity Training", icon: "cap" },
+];
 
 /* ================= Published contact channels ================= */
 export const CONTACT = {
@@ -139,6 +146,7 @@ export const ENGAGEMENT_STD = [
 export type Service = {
   slug: string; name: string; full: string; icon: IconName;
   short: string; overview: string;
+  cardTitle?: string; cardBlurb?: string;
   problems: string[]; scope: string[]; deliverables: string[];
   faqs: Faq[]; cta: string; seoTitle: string; seoDesc: string;
 };
@@ -149,6 +157,8 @@ export const SERVICES: Service[] = [
     name: "VAPT",
     full: "Vulnerability Assessment & Penetration Testing",
     icon: "search",
+    cardTitle: "Vulnerability Assessment & Penetration Testing (VAPT)",
+    cardBlurb: "Identify security weaknesses in applications, APIs and infrastructure through structured vulnerability assessments and authorized penetration testing.",
     short: "Structured vulnerability assessments and authorized penetration testing across applications, APIs and infrastructure.",
     overview: "Identify security weaknesses in applications, APIs and infrastructure through structured vulnerability assessments and authorized penetration testing — before attackers find them.",
     problems: ["Unknown weaknesses in web applications, APIs and networks", "Unclear risk priorities before remediation", "Security questionnaires or audits that require formal testing evidence", "Fixes that were never validated after deployment"],
@@ -164,6 +174,7 @@ export const SERVICES: Service[] = [
     name: "Ethical Hacking",
     full: "Ethical Hacking Services",
     icon: "terminal",
+    cardBlurb: "Assess the security of digital systems through authorized testing and ethical hacking methodologies.",
     short: "Authorized security testing using ethical hacking methodologies — reconnaissance, attack-surface assessment and validation.",
     overview: "Assess the security of digital systems through authorized testing and ethical hacking methodologies, executed within an approved scope by responsible professionals.",
     problems: ["Limited visibility of your real, external attack surface", "Assumptions about perimeter security that have never been tested", "Authentication and access controls trusted but unverified", "A need for evidence-based security validation before launch"],
@@ -179,6 +190,7 @@ export const SERVICES: Service[] = [
     name: "Bug Bounty & Security Research",
     full: "Bug Bounty & Security Research",
     icon: "bug",
+    cardBlurb: "Help organizations improve application security through structured vulnerability research and responsible disclosure.",
     short: "Structured vulnerability research and responsible disclosure support that measurably improves application security.",
     overview: "Help organizations improve application security through structured vulnerability research, validation and responsible disclosure — turning research into fixes.",
     problems: ["Vulnerabilities that keep reappearing despite previous fixes", "No structured way to receive, validate and triage external reports", "Security findings that never translate into actual remediation", "A need for continuous, scoped research on critical applications"],
@@ -194,6 +206,7 @@ export const SERVICES: Service[] = [
     name: "Networking & Infrastructure Security",
     full: "Networking & Infrastructure Security",
     icon: "network",
+    cardBlurb: "Secure your networks and infrastructure with advanced monitoring, threat detection and proactive security measures.",
     short: "Network, firewall, server and architecture reviews that find weaknesses and harden your infrastructure.",
     overview: "Evaluate network infrastructure and security configurations to identify weaknesses and improve organizational security — from segmentation to server hardening.",
     problems: ["Flat or unclear network segmentation", "Firewall rule sets that have grown organically over years", "Servers running with insecure default configurations", "Access rights that are broader than anyone intends"],
@@ -209,6 +222,8 @@ export const SERVICES: Service[] = [
     name: "SOC",
     full: "Security Operations Center (SOC) Services",
     icon: "activity",
+    cardTitle: "Security Operations Center (SOC)",
+    cardBlurb: "Monitor, detect and respond to threats in real-time with our 24/7 Security Operations Center services.",
     short: "Security monitoring, log analysis, alert investigation and triage to improve visibility and detection.",
     overview: "Improve security visibility through security monitoring, threat detection, alert investigation and incident analysis — with clear escalation paths.",
     problems: ["Alert queues nobody has time to investigate properly", "Logs collected everywhere but analyzed nowhere", "Suspicious activity detected too late", "No consistent, documented escalation path when something looks wrong"],
@@ -224,6 +239,7 @@ export const SERVICES: Service[] = [
     name: "Incident Response",
     full: "Incident Response Services",
     icon: "siren",
+    cardBlurb: "Minimize the impact of security incidents with rapid response, investigation and recovery support.",
     short: "Structured investigation, containment guidance and recovery support when security incidents happen.",
     overview: "Support organizations responding to cybersecurity incidents through structured investigation, containment and recovery guidance — calmly, quickly and methodically.",
     problems: ["A suspected compromise with unclear next steps", "Containment decisions being made under time pressure", "Evidence at risk of being lost or overwritten", "Repeat incidents without root-cause fixes"],

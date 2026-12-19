@@ -3,10 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { BootScreen } from "@/components/BootScreen";
 import { Cursor } from "@/components/Cursor";
-import { Ticker } from "@/components/Ticker";
-import { AudioToggle } from "@/components/AudioToggle";
 import { ScrollUI } from "@/components/ScrollUI";
 
 /* Self-hosted fonts (latin subset) — no runtime dependency on Google Fonts. */
@@ -64,7 +61,7 @@ export const metadata: Metadata = {
     description: "We think like attackers. Authorized security testing and hands-on hacking training. Secure. Defend. Empower.",
   },
   icons: {
-    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="%23101010"/><path d="M20 7l10 3.8v8c0 7-4.4 12.6-10 14.8-5.6-2.2-10-7.8-10-14.8v-8L20 7z" fill="none" stroke="%23B7F36B" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 19.5l3.4 3.4 6.6-7.4" fill="none" stroke="%23F5F5F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="%23040B18"/><path d="M20 7l10 3.8v8c0 7-4.4 12.6-10 14.8-5.6-2.2-10-7.8-10-14.8v-8L20 7z" fill="none" stroke="%232E9BE6" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 19.5l3.4 3.4 6.6-7.4" fill="none" stroke="%23F5F9FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
 };
 
@@ -72,17 +69,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${sora.variable} ${jbmono.variable} ${grotesk.variable}`}>
       <body>
-        <BootScreen />
         <Cursor />
         <a className="skip" href="#main">Skip to main content</a>
-        <Ticker />
         <ScrollUI />
         <Header />
         <main id="main">
           <div className="main-content">{children}</div>
         </main>
         <Footer />
-        <AudioToggle />
       </body>
     </html>
   );

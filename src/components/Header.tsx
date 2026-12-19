@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { SERVICES } from "@/lib/data";
 import { LogoMark, BrandName } from "./Logo";
 import { Btn } from "./Btn";
+import { Icon } from "./Icon";
 
 const SERVICE_SUB = SERVICES.map((s) => ({ href: `/services/${s.slug}`, b: s.name, span: s.short.split(" — ")[0].replace(/\.$/, "") }));
 const COURSE_SUB = [
@@ -14,11 +15,6 @@ const COURSE_SUB = [
   { href: "/courses/api-security", b: "API Security Testing", span: "API architecture, auth and OWASP API risks" },
   { href: "/courses/soc-l1-ai", b: "SOC L1 With AI", span: "Monitor, investigate and respond with AI-assisted workflows" },
 ];
-const RESOURCE_SUB = [
-  { href: "/blog", b: "Blog & Resources", span: "Guides and security insights" },
-  { href: "/faq", b: "FAQ", span: "Answers for businesses and students" },
-];
-
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(href + "/");
@@ -123,9 +119,10 @@ export function Header() {
             {dropBtn("services", "Services", SERVICE_SUB)}
             {dropBtn("courses", "Courses", COURSE_SUB)}
             <div className="nav-item"><Link href="/team" className={`nav-link${isActive(pathname, "/team") ? " active" : ""}`}>Our Team</Link></div>
-            {dropBtn("resources", "Resources", RESOURCE_SUB)}
+            <div className="nav-item"><Link href="/blog" className={`nav-link${isActive(pathname, "/blog") ? " active" : ""}`}>Resources</Link></div>
+            <div className="nav-item"><Link href="/faq" className={`nav-link${isActive(pathname, "/faq") ? " active" : ""}`}>FAQ</Link></div>
             <div className="nav-item"><Link href="/contact" className={`nav-link${isActive(pathname, "/contact") ? " active" : ""}`}>Contact Us</Link></div>
-            <div className="nav-cta"><Btn href="/get-started" variant="primary" size="sm">Get Started</Btn></div>
+            <div className="nav-cta"><Btn href="/get-started" variant="primary" size="sm">Get Started <Icon name="arrow" /></Btn></div>
           </nav>
 
           <button
@@ -155,7 +152,8 @@ export function Header() {
           {dGroup("services", "Services", SERVICE_SUB)}
           {dGroup("courses", "Courses", COURSE_SUB)}
           <Link className="d-link" href="/team">Our Team</Link>
-          {dGroup("resources", "Resources", RESOURCE_SUB)}
+          <Link className="d-link" href="/blog">Resources</Link>
+          <Link className="d-link" href="/faq">FAQ</Link>
           <Link className="d-link" href="/contact">Contact Us</Link>
         </nav>
         <div className="drawer-cta">

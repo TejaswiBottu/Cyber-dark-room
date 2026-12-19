@@ -1,27 +1,24 @@
 import Link from "next/link";
 import type { Service, Course, Article } from "@/lib/data";
 import { Icon } from "./Icon";
-import { IconChip } from "./Blocks";
+import { ServiceArt } from "./Artwork";
 import { Tilt } from "./Tilt";
 
 const pad2 = (n: number) => (n < 10 ? "0" : "") + n;
 
-/** Arsenal / services index card. */
-export function ServiceCard({ s, i, total }: { s: Service; i?: number; total?: number }) {
-  const num = typeof i === "number" && total
-    ? <div className="top"><span className="chip lvl">{pad2(i + 1)} / {pad2(total)}</span></div>
-    : null;
+/** Service card with SVG scene, icon overlay, full title and description. */
+export function ServiceCard({ s }: { s: Service; i?: number; total?: number }) {
   return (
-    <Link className="card hover course-card" href={`/services/${s.slug}`}>
-      <Tilt className="card-tilt">
-        {num}
-        <IconChip icon={s.icon} />
-        <h3>{s.name}</h3>
-        <p>{s.short}</p>
-        <div className="course-actions">
-          <span className="text-link">Deploy <Icon name="arrow" /></span>
-        </div>
-      </Tilt>
+    <Link className="svc-card" href={`/services/${s.slug}`}>
+      <div className="svc-media">
+        <ServiceArt slug={s.slug} />
+        <span className="svc-icon"><Icon name={s.icon} /></span>
+      </div>
+      <div className="svc-body">
+        <h3>{s.cardTitle ?? s.name}</h3>
+        <p>{s.cardBlurb ?? s.short}</p>
+        <span className="text-link">Learn More <Icon name="arrow" /></span>
+      </div>
     </Link>
   );
 }

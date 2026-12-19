@@ -6,7 +6,8 @@ import { Btn } from "@/components/Btn";
 import { SectionHead, Reveal, Stagger, Stat } from "@/components/Reveal";
 import { IconChip, Callout, CheckGrid, Flow } from "@/components/Blocks";
 import { ServiceCard, CourseCard, ArticleCard } from "@/components/Cards";
-import { Term, Skyline, Spot, LabsRail, StatusBar, Statement } from "@/components/HeroArt";
+import { Spot, LabsRail, Statement } from "@/components/HeroArt";
+import { HeroScene, BusinessArt, AcademyArt } from "@/components/Artwork";
 
 export const metadata: Metadata = {
   title: "CyberDarkRoom | Cybersecurity Services & Professional Training",
@@ -16,54 +17,80 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <StatusBar />
-
       {/* ============ Cinematic hero ============ */}
       <section className="hero">
-        <div className="orb-wrap ow1" data-plx="0.12" aria-hidden="true"><div className="orb o1" /></div>
-        <div className="orb-wrap ow2" data-plx="0.09" aria-hidden="true"><div className="orb o2" /></div>
-        <div className="orb-wrap ow3" data-plx="0.16" aria-hidden="true"><div className="orb o3" /></div>
-        <Spot />
-        <div className="scan" aria-hidden="true" />
-        <Skyline />
-        <div className="container hero-inner">
+        <div className="hero-bg" data-plx="0.05" aria-hidden="true"><HeroScene /></div>
+        <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="hero-badge he" style={{ "--d": ".08s" } as React.CSSProperties}>⚠ Restricted zone — all testing authorized &amp; scoped</span>
-            <h1>We think like attackers.<br /><span className="accent">Build your cyber future.</span></h1>
-            <p className="hero-sub he" style={{ "--d": ".58s" } as React.CSSProperties}>
-              <b>Authorized security testing &amp; hands-on hacking training.</b> Professional security services for organizations, structured Academy training for future professionals — every move scoped, documented and reported.
+            <span className="hero-badge he" style={{ "--d": ".08s" } as React.CSSProperties}>
+              <i className="pulse-dot" aria-hidden="true" /> Secure. Defend. Empower.
+            </span>
+            <h1 className="hero-title he" style={{ "--d": ".18s" } as React.CSSProperties}>
+              <span className="w" style={{ "--wd": ".30s" } as React.CSSProperties}>Secure</span>{" "}
+              <span className="w" style={{ "--wd": ".38s" } as React.CSSProperties}>Your</span>{" "}
+              <span className="w" style={{ "--wd": ".46s" } as React.CSSProperties}>Digital</span>{" "}
+              <span className="w" style={{ "--wd": ".54s" } as React.CSSProperties}>World.</span>
+              <span className="hero-line2">
+                <span className="hl-green he" style={{ "--d": ".68s" } as React.CSSProperties}>Build Your</span>{" "}
+                <span className="hl-gold he" style={{ "--d": ".82s" } as React.CSSProperties}>Cyber Future.</span>
+              </span>
+            </h1>
+            <p className="hero-sub he" style={{ "--d": ".42s" } as React.CSSProperties}>
+              CyberDarkRoom delivers professional cybersecurity solutions and practical industry-focused training to help organizations strengthen digital security and individuals develop in-demand cybersecurity skills.
             </p>
-            <div className="hero-ctas he" style={{ "--d": ".74s" } as React.CSSProperties}>
-              <Btn href="/contact?type=business" variant="term" size="lg" magnetic>Secure my business</Btn>
-              <Btn href="/contact?type=student" variant="term" size="lg" magnetic>Train me</Btn>
-            </div>
-            <div className="hero-labels he" style={{ "--d": ".92s" } as React.CSSProperties} aria-label="Service and training areas">
-              {HERO_LABELS.map((l, i) => (
-                <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 9 }}>
-                  {i > 0 && <span className="dot" aria-hidden="true" />}
-                  <span className="lbl">{l}</span>
-                </span>
-              ))}
+            <div className="hero-ctas he" style={{ "--d": ".58s" } as React.CSSProperties}>
+              <Btn href="/services" variant="primary" size="lg" magnetic>
+                <Icon name="shieldcheck" /> Explore Our Services <Icon name="arrow" />
+              </Btn>
+              <Btn href="/courses" variant="outline" size="lg" magnetic>
+                <Icon name="cap" /> Explore Our Courses <Icon name="arrow" />
+              </Btn>
+              <Link href="/contact" className="hero-text-link">Talk to Our Experts <Icon name="arrow" /></Link>
             </div>
           </div>
-          <div className="holo-stage">
-            <div className="holo-rings" aria-hidden="true">
-              <div className="hring r1" /><div className="hring r2" /><div className="hring r3" />
+
+          <div className="hero-side he" style={{ "--d": ".48s" } as React.CSSProperties}>
+            <div className="aud-card aud-biz">
+              <div className="aud-copy">
+                <div className="aud-head">
+                  <span className="aud-ic aud-ic-gold"><Icon name="briefcase" /></span>
+                  <div>
+                    <span className="aud-kick gold">For Businesses</span>
+                    <h3>Authorized Security Services</h3>
+                  </div>
+                </div>
+                <p>We help organizations understand and reduce digital security risks through authorized security services.</p>
+                <Link className="aud-link gold" href="/contact?type=business">Request a Consultation <Icon name="arrow" /></Link>
+              </div>
+              <div className="aud-art"><BusinessArt /></div>
             </div>
-            <div className="hero-visual" data-plx="-0.05">
-              <Term />
-              <div className="float-card fc1">
-                <div className="fc-ic"><Icon name="file" /></div>
-                <div><b>Reporting</b><span>Executive summary + technical findings</span></div>
+
+            <div className="aud-card aud-academy">
+              <div className="aud-copy">
+                <div className="aud-head">
+                  <span className="aud-ic"><Icon name="cap" /></span>
+                  <div>
+                    <span className="aud-kick">For Students &amp; Learners</span>
+                    <h3>CyberDarkRoom Academy</h3>
+                  </div>
+                </div>
+                <p>We help learners build practical cybersecurity knowledge through structured training and safe hands-on labs.</p>
+                <Link className="aud-link" href="/courses">Enquire About Courses <Icon name="arrow" /></Link>
               </div>
-              <div className="float-card fc2">
-                <div className="fc-ic"><Icon name="lock" /></div>
-                <div><b>Authorized scope</b><span>Written agreement before testing</span></div>
-              </div>
+              <div className="aud-art"><AcademyArt /></div>
             </div>
           </div>
         </div>
-        <div className="scroll-cue" aria-hidden="true"><span>Scroll</span><i /></div>
+
+        <div className="container">
+          <div className="hero-strip he" style={{ "--d": ".66s" } as React.CSSProperties} aria-label="Service and training areas">
+            {HERO_LABELS.map((l) => (
+              <span className="hero-strip-item" key={l.label}>
+                <Icon name={l.icon} /><span>{l.label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ============ Trust strip ============ */}
@@ -139,16 +166,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ The arsenal ============ */}
+      {/* ============ Services ============ */}
       <section className="section alt">
         <div className="container">
           <SectionHead
-            eyebrow="The arsenal"
-            title="Six ways in."
-            lead="Every one of them with written permission. Structured assessment, testing, research, infrastructure, monitoring and response — each with clear scope and professional documentation."
+            eyebrow="Our services"
+            title="Cybersecurity services"
+            lead="Six service lines — structured assessment, testing, research, infrastructure, monitoring and response — each delivered with written authorization, a defined scope and clear documentation."
           />
-          <Stagger className="grid grid-3">
-            {SERVICES.map((s, i) => <ServiceCard key={s.slug} s={s} i={i} total={SERVICES.length} />)}
+          <Stagger className="grid grid-3 svc-grid">
+            {SERVICES.map((s) => <ServiceCard key={s.slug} s={s} />)}
           </Stagger>
           <div style={{ textAlign: "center", marginTop: 38 }}>
             <Btn href="/services" variant="primary">View All Services <Icon name="arrow" /></Btn>
