@@ -1,0 +1,30 @@
+{
+  "name": "cyberdarkroom-nextjs",
+  "version": "5.0.0",
+  "private": true,
+  "description": "CyberDarkRoom — cybersecurity services & professional training company website. Luxury futuristic CRIMSON × ACID LIME cyberpunk design system with graphite glassmorphism, cinematic motion, custom cursor and ambient audio. Next.js App Router + TypeScript + Tailwind CSS + GSAP ScrollTrigger + Framer Motion.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "gsap": "3.13.0",
+    "framer-motion": "12.23.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.7.2",
+    "tailwindcss": "^4.1.11",
+    "@tailwindcss/postcss": "^4.1.11",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "15.5.4",
+    "@eslint/eslintrc": "^3.2.0"
+  }
+}
