@@ -95,6 +95,9 @@ function ContactInner() {
                 <div className="contact-links">
                   <a href={CONTACT.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
                   <a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram ↗</a>
+                  <a href={CONTACT.youtube} target="_blank" rel="noopener">YouTube ↗</a>
+                  <a href={CONTACT.facebook} target="_blank" rel="noopener">Facebook ↗</a>
+                  <a href={CONTACT.x} target="_blank" rel="noopener">X ↗</a>
                 </div>
               </div>
             </div>

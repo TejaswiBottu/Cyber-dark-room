@@ -79,6 +79,9 @@ export const CONTACT = {
   whatsapp: ["https://wa.me/917331176488", "https://wa.me/919347172201"],
   linkedin: "https://www.linkedin.com/in/cyber-room-5189ba456/",
   instagram: "https://www.instagram.com/cyberdarkroom",
+  youtube: "https://www.youtube.com/@CyberDarkroom",
+  facebook: "https://www.facebook.com/profile.php?id=61597586431662",
+  x: "https://x.com/cyber_room90",
 };
 
 /* ================= Experience chrome content ================= */

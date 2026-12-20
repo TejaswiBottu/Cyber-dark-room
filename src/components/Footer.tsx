@@ -38,6 +38,9 @@ export function Footer() {
             <div className="chip-row" style={{ marginTop: 14 }}>
               <a className="chip" href={CONTACT.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
               <a className="chip" href={CONTACT.instagram} target="_blank" rel="noopener">Instagram ↗</a>
+              <a className="chip" href={CONTACT.youtube} target="_blank" rel="noopener">YouTube ↗</a>
+              <a className="chip" href={CONTACT.facebook} target="_blank" rel="noopener">Facebook ↗</a>
+              <a className="chip" href={CONTACT.x} target="_blank" rel="noopener">X ↗</a>
             </div>
           </div>
 
