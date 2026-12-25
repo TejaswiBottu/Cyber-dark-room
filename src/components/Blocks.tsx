@@ -53,31 +53,42 @@ export function IconChip({ icon, navy }: { icon: IconName; navy?: boolean }) {
   );
 }
 
-/** Page hero band for subpages (breadcrumbs + title + lead + chips). */
+/** Page hero band for subpages (breadcrumbs + title + lead + chips).
+    With `art`, renders the reference-banner layout: copy left, art panel right. */
 export function PageHero({
-  crumbs, title, lead, chips,
-}: { crumbs: { label: string; href?: string }[]; title: ReactNode; lead?: string; chips?: string[] }) {
+  crumbs, title, lead, chips, art,
+}: { crumbs: { label: string; href?: string }[]; title: ReactNode; lead?: string; chips?: string[]; art?: ReactNode }) {
+  const copy = (
+    <>
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        {crumbs.map((c, i) => {
+          const last = i === crumbs.length - 1;
+          return (
+            <span key={c.label} style={{ display: "inline-flex", gap: 8 }}>
+              {c.href && !last ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+              {!last && <span className="sep" aria-hidden="true">/</span>}
+            </span>
+          );
+        })}
+      </nav>
+      <h1>{title}</h1>
+      {lead ? <p className="lead">{lead}</p> : null}
+      {chips ? (
+        <div className="chip-row">
+          {chips.map((c) => <span className="chip" key={c}>{c}</span>)}
+        </div>
+      ) : null}
+    </>
+  );
   return (
-    <section className="page-hero">
+    <section className={`page-hero${art ? " svc-hero" : ""}`}>
       <div className="container">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          {crumbs.map((c, i) => {
-            const last = i === crumbs.length - 1;
-            return (
-              <span key={c.label} style={{ display: "inline-flex", gap: 8 }}>
-                {c.href && !last ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
-                {!last && <span className="sep" aria-hidden="true">/</span>}
-              </span>
-            );
-          })}
-        </nav>
-        <h1>{title}</h1>
-        {lead ? <p className="lead">{lead}</p> : null}
-        {chips ? (
-          <div className="chip-row">
-            {chips.map((c) => <span className="chip" key={c}>{c}</span>)}
+        {art ? (
+          <div className="svc-hero-grid">
+            <div>{copy}</div>
+            <div className="svc-hero-art">{art}</div>
           </div>
-        ) : null}
+        ) : copy}
       </div>
     </section>
   );

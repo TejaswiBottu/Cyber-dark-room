@@ -9,6 +9,7 @@ export const ICONS = {
   search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/><path d="M9 11h4M11 9v4"/>',
   network: '<circle cx="5.5" cy="6" r="2.4"/><circle cx="18.5" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7 7.6l3.4 7.6M17 7.6l-3.4 7.6M8 6h8"/>',
   activity: '<path d="M3 12h4l2.5-6 4.5 12 2.5-6H21"/>',
+  zap: '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/>',
   siren: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M18 6l-1.4 1.4M6 18l1.4-1.4M18 18l-1.4-1.4"/>',
   cap: '<path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11.2v4.3c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.3"/><path d="M22 9v5"/>',
   book: '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2V4.5z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7V4.5z"/>',

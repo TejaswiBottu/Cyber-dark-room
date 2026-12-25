@@ -7,7 +7,7 @@ import { SectionHead, Reveal, Stagger, Stat } from "@/components/Reveal";
 import { IconChip, Callout, CheckGrid, Flow } from "@/components/Blocks";
 import { ServiceCard, CourseCard, ArticleCard } from "@/components/Cards";
 import { Spot, LabsRail, Statement } from "@/components/HeroArt";
-import { HeroScene, BusinessArt, AcademyArt } from "@/components/Artwork";
+import { HeroScene } from "@/components/Artwork";
 
 export const metadata: Metadata = {
   title: "CyberDarkRoom | Cybersecurity Services & Professional Training",
@@ -27,9 +27,11 @@ export default function HomePage() {
             </span>
             <h1 className="hero-title he" style={{ "--d": ".18s" } as React.CSSProperties}>
               <span className="w" style={{ "--wd": ".30s" } as React.CSSProperties}>Secure</span>{" "}
-              <span className="w" style={{ "--wd": ".38s" } as React.CSSProperties}>Your</span>{" "}
-              <span className="w" style={{ "--wd": ".46s" } as React.CSSProperties}>Digital</span>{" "}
-              <span className="w" style={{ "--wd": ".54s" } as React.CSSProperties}>World.</span>
+              <span className="w" style={{ "--wd": ".38s" } as React.CSSProperties}>Your</span>
+              <span className="hero-line2">
+                <span className="w" style={{ "--wd": ".46s" } as React.CSSProperties}>Digital</span>{" "}
+                <span className="w" style={{ "--wd": ".54s" } as React.CSSProperties}>World.</span>
+              </span>
               <span className="hero-line2">
                 <span className="hl-green he" style={{ "--d": ".68s" } as React.CSSProperties}>Build Your</span>{" "}
                 <span className="hl-gold he" style={{ "--d": ".82s" } as React.CSSProperties}>Cyber Future.</span>
@@ -49,35 +51,64 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-side he" style={{ "--d": ".48s" } as React.CSSProperties}>
-            <div className="aud-card aud-biz">
-              <div className="aud-copy">
-                <div className="aud-head">
-                  <span className="aud-ic aud-ic-gold"><Icon name="briefcase" /></span>
-                  <div>
-                    <span className="aud-kick gold">For Businesses</span>
-                    <h3>Authorized Security Services</h3>
+          <div className="hero-side he student-flow" style={{ "--d": ".48s" } as React.CSSProperties}>
+            <div className="aud-scroll-track">
+              <div className="aud-card aud-biz">
+                <div className="aud-copy">
+                  <div className="aud-head">
+                    <span className="aud-ic aud-ic-gold"><Icon name="briefcase" /></span>
+                    <div>
+                      <span className="aud-kick gold">For Businesses</span>
+                      <h3>Authorized Security Services</h3>
+                    </div>
                   </div>
+                  <p>We help organizations understand and reduce digital security risks through authorized security services.</p>
+                  <Link className="aud-link gold" href="/contact?type=business">Request a Consultation <Icon name="arrow" /></Link>
                 </div>
-                <p>We help organizations understand and reduce digital security risks through authorized security services.</p>
-                <Link className="aud-link gold" href="/contact?type=business">Request a Consultation <Icon name="arrow" /></Link>
               </div>
-              <div className="aud-art"><BusinessArt /></div>
-            </div>
 
-            <div className="aud-card aud-academy">
-              <div className="aud-copy">
-                <div className="aud-head">
-                  <span className="aud-ic"><Icon name="cap" /></span>
-                  <div>
-                    <span className="aud-kick">For Students &amp; Learners</span>
-                    <h3>CyberDarkRoom Academy</h3>
+              <div className="aud-card aud-academy">
+                <div className="aud-copy">
+                  <div className="aud-head">
+                    <span className="aud-ic"><Icon name="cap" /></span>
+                    <div>
+                      <span className="aud-kick">For Students &amp; Learners</span>
+                      <h3>CyberDarkRoom Academy</h3>
+                    </div>
                   </div>
+                  <p>We help learners build practical cybersecurity knowledge through structured training and safe hands-on labs.</p>
+                  <Link className="aud-link" href="/courses">Enquire About Courses <Icon name="arrow" /></Link>
                 </div>
-                <p>We help learners build practical cybersecurity knowledge through structured training and safe hands-on labs.</p>
-                <Link className="aud-link" href="/courses">Enquire About Courses <Icon name="arrow" /></Link>
               </div>
-              <div className="aud-art"><AcademyArt /></div>
+
+              {/* Duplicate set for seamless auto-scroll loop */}
+              <div className="aud-card aud-biz">
+                <div className="aud-copy">
+                  <div className="aud-head">
+                    <span className="aud-ic aud-ic-gold"><Icon name="briefcase" /></span>
+                    <div>
+                      <span className="aud-kick gold">For Businesses</span>
+                      <h3>Authorized Security Services</h3>
+                    </div>
+                  </div>
+                  <p>We help organizations understand and reduce digital security risks through authorized security services.</p>
+                  <Link className="aud-link gold" href="/contact?type=business">Request a Consultation <Icon name="arrow" /></Link>
+                </div>
+              </div>
+
+              <div className="aud-card aud-academy">
+                <div className="aud-copy">
+                  <div className="aud-head">
+                    <span className="aud-ic"><Icon name="cap" /></span>
+                    <div>
+                      <span className="aud-kick">For Students &amp; Learners</span>
+                      <h3>CyberDarkRoom Academy</h3>
+                    </div>
+                  </div>
+                  <p>We help learners build practical cybersecurity knowledge through structured training and safe hands-on labs.</p>
+                  <Link className="aud-link" href="/courses">Enquire About Courses <Icon name="arrow" /></Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

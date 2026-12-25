@@ -5,6 +5,24 @@ import { SectionHead, Reveal } from "@/components/Reveal";
 import { IconChip, CheckGrid, Callout, Flow, PageHero } from "@/components/Blocks";
 import { Accordion } from "@/components/Accordion";
 import { BusinessForm } from "@/components/Forms";
+import { ServiceArt } from "@/components/Artwork";
+
+/** Reference-banner title treatment: white lines, blue line, optional white tail. */
+const HERO_LINES: Record<string, { white: string[]; blue?: string; tail?: string }> = {
+  vapt: { white: ["Vulnerability Assessment &"], blue: "Penetration Testing" },
+  "ethical-hacking": { white: ["Ethical Hacking"], blue: "Services" },
+  "bug-bounty": { white: ["Bug Bounty &"], blue: "Security Research" },
+  "network-security": { white: ["Networking &"], blue: "Infrastructure", tail: "Security" },
+  soc: { white: ["Security Operations Center"], blue: "(SOC) Services" },
+  "incident-response": { white: ["Incident Response"], blue: "Services" },
+};
+
+/** Banner artwork per service (right-side hero panel); SVG scene fallback otherwise. */
+const HERO_IMAGES: Record<string, string> = {
+  "bug-bounty": "/images/services/bug-bounty.png",
+  "ethical-hacking": "/images/services/ethical-hacking.png",
+  "network-security": "/images/services/network-security.png",
+};
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -22,13 +40,23 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) notFound();
 
+  const lines = HERO_LINES[s.slug] ?? { white: [s.full] };
+  const heroImg = HERO_IMAGES[s.slug];
+
   return (
     <>
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: s.name }]}
-        title={s.full}
+        title={
+          <>
+            {lines.white.map((l) => <span key={l} className="svc-title-line">{l}</span>)}
+            {lines.blue ? <span className="svc-title-blue">{lines.blue}</span> : null}
+            {lines.tail ? <span className="svc-title-tail">{lines.tail}</span> : null}
+          </>
+        }
         lead={s.overview}
         chips={["Written authorization required", "Defined scope", "Professional documentation"]}
+        art={heroImg ? <img src={heroImg} alt={`${s.name} — CyberDarkRoom`} /> : <ServiceArt slug={s.slug} />}
       />
 
       <section className="section">

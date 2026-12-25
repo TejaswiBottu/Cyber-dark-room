@@ -12,10 +12,25 @@ export function HeroScene() {
           <stop offset="100%" stopColor="#040B18" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="hs-globe" cx="38%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#5BB8FF" stopOpacity="0.32" />
-          <stop offset="55%" stopColor="#0D5FA3" stopOpacity="0.28" />
+          <stop offset="0%" stopColor="#5BB8FF" stopOpacity="0.4" />
+          <stop offset="55%" stopColor="#0D5FA3" stopOpacity="0.34" />
           <stop offset="100%" stopColor="#040B18" stopOpacity="0.08" />
         </radialGradient>
+        <linearGradient id="hs-globe-shade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#020814" stopOpacity="0.5" />
+          <stop offset="38%" stopColor="#020814" stopOpacity="0" />
+          <stop offset="72%" stopColor="#7DD8F0" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#020814" stopOpacity="0.42" />
+        </linearGradient>
+        <radialGradient id="hs-spec" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="hs-shield-shine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
         <linearGradient id="hs-shield" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#CDEBFF" />
           <stop offset="40%" stopColor="#2E9BE6" />
@@ -41,7 +56,7 @@ export function HeroScene() {
           <stop offset="100%" stopColor="#040B18" stopOpacity="0" />
         </radialGradient>
         <pattern id="hs-dots" width="9" height="9" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.5" fill="#7CC4FF" />
+          <circle cx="2" cy="2" r="1.8" fill="#7CC4FF" />
         </pattern>
         <pattern id="hs-grid" width="54" height="54" patternUnits="userSpaceOnUse">
           <path d="M54 0H0v54" fill="none" stroke="rgba(100,190,255,0.08)" />
@@ -55,8 +70,8 @@ export function HeroScene() {
           <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <radialGradient id="hs-aura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#4FB8FF" stopOpacity="0.5" />
-          <stop offset="60%" stopColor="#2E9BE6" stopOpacity="0.18" />
+          <stop offset="0%" stopColor="#4FB8FF" stopOpacity="0.62" />
+          <stop offset="60%" stopColor="#2E9BE6" stopOpacity="0.26" />
           <stop offset="100%" stopColor="#2E9BE6" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hs-scan-grad" x1="0" y1="0" x2="0" y2="1">
@@ -83,9 +98,10 @@ export function HeroScene() {
 
       {/* planet */}
       <g className="hs-planet">
-        <circle cx="770" cy="370" r="300" fill="url(#hs-globe)" stroke="rgba(95,180,245,0.42)" strokeWidth="2.5" filter="url(#hs-soft)" />
+        <circle className="hs-atmo" cx="770" cy="370" r="309" fill="none" stroke="rgba(95,180,245,0.3)" strokeWidth="13" filter="url(#hs-soft)" />
+        <circle cx="770" cy="370" r="300" fill="url(#hs-globe)" stroke="rgba(125,196,255,0.55)" strokeWidth="2.5" filter="url(#hs-soft)" />
         <g clipPath="url(#hs-globe-clip)" className="hs-globe-spin">
-          <g fill="none" stroke="rgba(95,180,245,0.26)" strokeWidth="1.4" className="hs-wire">
+          <g fill="none" stroke="rgba(125,196,255,0.34)" strokeWidth="1.6" className="hs-wire">
             <ellipse cx="770" cy="370" rx="300" ry="66" />
             <ellipse cx="770" cy="370" rx="300" ry="150" />
             <ellipse cx="770" cy="370" rx="300" ry="232" />
@@ -94,8 +110,9 @@ export function HeroScene() {
             <ellipse cx="770" cy="370" rx="232" ry="300" />
             <path d="M470 370H1070M510 250H1030M510 490H1030" />
           </g>
+          <path d="M492 402Q770 478 1048 402" fill="none" stroke="rgba(242,169,59,0.5)" strokeWidth="2" />
           {/* stylised continents in dot-matrix */}
-          <g fill="url(#hs-dots)" opacity="0.85" className="hs-continents">
+          <g fill="url(#hs-dots)" opacity="0.95" stroke="rgba(125,196,255,0.35)" strokeWidth="1.2" className="hs-continents">
             <path d="M560 220C600 180 690 170 740 200 760 230 730 270 700 292 680 322 650 342 640 372 620 352 590 332 570 302 550 272 545 240 560 220Z" />
             <path d="M690 392C720 382 750 402 745 442 740 492 715 542 690 572 675 542 668 492 675 452 678 422 680 402 690 392Z" />
             <path d="M830 220C870 200 920 210 940 240 960 270 940 300 920 320 915 370 900 430 870 470 850 490 830 470 825 430 815 390 800 350 805 310 790 280 800 240 830 220Z" />
@@ -116,6 +133,11 @@ export function HeroScene() {
             <circle cx="820" cy="560" r="3.5" /><circle cx="540" cy="400" r="3" />
           </g>
         </g>
+        {/* fixed spherical shading + specular highlight (stays put while globe spins) */}
+        <g clipPath="url(#hs-globe-clip)">
+          <circle cx="770" cy="370" r="300" fill="url(#hs-globe-shade)" />
+          <ellipse cx="635" cy="215" rx="150" ry="78" fill="url(#hs-spec)" opacity="0.5" transform="rotate(-24 635 215)" />
+        </g>
       </g>
 
       {/* rotating dashed halos + radar pulses around the globe */}
@@ -131,6 +153,7 @@ export function HeroScene() {
       {/* pedestal */}
       <g className="hs-pedestal">
         <ellipse cx="770" cy="712" rx="330" ry="72" fill="url(#hs-ped)" />
+        <ellipse cx="770" cy="712" rx="286" ry="58" fill="none" stroke="rgba(191,230,255,0.3)" strokeWidth="6" filter="url(#hs-soft)" />
         <ellipse cx="770" cy="712" rx="286" ry="58" fill="none" stroke="rgba(46,155,230,0.5)" strokeWidth="2" />
         <ellipse cx="770" cy="706" rx="224" ry="44" fill="none" stroke="rgba(242,169,59,0.5)" strokeWidth="2" />
         <ellipse cx="770" cy="700" rx="164" ry="32" fill="rgba(8,28,52,0.55)" stroke="rgba(110,195,255,0.55)" strokeWidth="1.6" />
@@ -153,13 +176,18 @@ export function HeroScene() {
       {/* holographic shield */}
       <g filter="url(#hs-glow)" className="hs-shield">
         <path d="M770 200L900 250V420C900 530 840 610 770 650 700 610 640 530 640 420V250Z" fill="url(#hs-shield-inner)" stroke="url(#hs-shield)" strokeWidth="8" strokeLinejoin="round" />
-        <path d="M770 232L872 272V420C872 508 826 574 770 610 714 574 668 508 668 420V272Z" fill="none" stroke="rgba(140,210,245,0.4)" strokeWidth="2" />
+        <path d="M770 200L900 250" fill="none" stroke="#EAF6FF" strokeWidth="3" strokeLinecap="round" opacity="0.9" />
+        <path d="M770 232L872 272V420C872 508 826 574 770 610 714 574 668 508 668 420V272Z" fill="none" stroke="rgba(160,210,245,0.55)" strokeWidth="2.5" />
+        <path d="M770 262L846 292V420C846 492 802 548 770 578 738 548 694 492 694 420V292Z" fill="none" stroke="rgba(125,196,255,0.22)" strokeWidth="1.5" />
+        <g clipPath="url(#hs-shield-clip)"><polygon points="676,180 756,180 686,660 626,660" fill="url(#hs-shield-shine)" /></g>
         <g clipPath="url(#hs-shield-clip)"><rect className="hs-scan" x="630" y="180" width="280" height="34" fill="url(#hs-scan-grad)" /></g>
       </g>
       {/* padlock */}
       <g className="hs-lock">
         <path d="M742 418V378a28 28 0 0 1 56 0V418" fill="none" stroke="url(#hs-lock)" strokeWidth="13" strokeLinecap="round" />
         <rect x="722" y="410" width="96" height="82" rx="17" fill="url(#hs-lock)" stroke="#EAF6FF" strokeWidth="2" />
+        <rect x="732" y="418" width="14" height="66" rx="7" fill="rgba(255,255,255,0.22)" />
+        <path d="M740 410V382a26 26 0 0 1 14-24" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="4" strokeLinecap="round" />
         <circle cx="770" cy="444" r="11" fill="#04263E" />
         <rect x="765" y="448" width="10" height="23" rx="4" fill="#04263E" />
       </g>

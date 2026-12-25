@@ -120,7 +120,6 @@ export function Header() {
             {dropBtn("courses", "Courses", COURSE_SUB)}
             <div className="nav-item"><Link href="/team" className={`nav-link${isActive(pathname, "/team") ? " active" : ""}`}>Our Team</Link></div>
             <div className="nav-item"><Link href="/blog" className={`nav-link${isActive(pathname, "/blog") ? " active" : ""}`}>Resources</Link></div>
-            <div className="nav-item"><Link href="/faq" className={`nav-link${isActive(pathname, "/faq") ? " active" : ""}`}>FAQ</Link></div>
             <div className="nav-item"><Link href="/contact" className={`nav-link${isActive(pathname, "/contact") ? " active" : ""}`}>Contact Us</Link></div>
             <div className="nav-cta"><Btn href="/get-started" variant="primary" size="sm">Get Started <Icon name="arrow" /></Btn></div>
           </nav>
@@ -153,7 +152,6 @@ export function Header() {
           {dGroup("courses", "Courses", COURSE_SUB)}
           <Link className="d-link" href="/team">Our Team</Link>
           <Link className="d-link" href="/blog">Resources</Link>
-          <Link className="d-link" href="/faq">FAQ</Link>
           <Link className="d-link" href="/contact">Contact Us</Link>
         </nav>
         <div className="drawer-cta">

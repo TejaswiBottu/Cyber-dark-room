@@ -67,7 +67,7 @@ export const HERO_LABELS: { label: string; icon: IconName }[] = [
   { label: "Ethical Hacking", icon: "lock" },
   { label: "API Security", icon: "layers" },
   { label: "SOC", icon: "network" },
-  { label: "Incident Response", icon: "activity" },
+  { label: "Incident Response", icon: "zap" },
   { label: "Cybersecurity Training", icon: "cap" },
 ];
 
